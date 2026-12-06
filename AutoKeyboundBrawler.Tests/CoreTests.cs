@@ -1059,18 +1059,19 @@ public class CoreTests
     }
 
     [Fact]
-    public void TestMainWindow_OriginalDimensionsAndConstraints()
+    public void TestMainWindow_DimensionsAndConstraints()
     {
         var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
         var defaultSizeField = typeof(AutoKeyboundBrawler.UI.MainWindow).GetField("DefaultSize", flags);
         Assert.NotNull(defaultSizeField);
         var defaultSize = (System.Numerics.Vector2)defaultSizeField.GetValue(null)!;
         Assert.Equal(280f, defaultSize.X);
-        Assert.Equal(330f, defaultSize.Y);
+        Assert.Equal(365f, defaultSize.Y);
 
         var constraintsField = typeof(AutoKeyboundBrawler.UI.MainWindow).GetField("ExpandedConstraints", flags);
         Assert.NotNull(constraintsField);
         var constraints = (Dalamud.Interface.Windowing.WindowSizeConstraints)constraintsField.GetValue(null)!;
+        Assert.Equal(365f, constraints.MinimumSize.Y);
         Assert.Equal(480f, constraints.MaximumSize.Y);
     }
 
