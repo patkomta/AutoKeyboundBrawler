@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - main
+      - feature/make-mistakes
   workflow_dispatch:
 
 permissions:
@@ -84,6 +85,7 @@ jobs:
             AutoKeyboundBrawler.zip
             latest.zip
             AutoKeyboundBrawler.json
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
