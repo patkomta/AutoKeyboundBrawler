@@ -65,7 +65,7 @@ public class Configuration : IPluginConfiguration
     {
         _pluginInterface = pi;
 
-        MistakeChanceTenths = Math.Clamp(MistakeChanceTenths, 0, 50);
+        MistakeChanceTenths = Math.Clamp(MistakeChanceTenths, 0, 1000);
 
         // Combat mechanics and safety guards are always active
         StopOnPenaltyCast = true;

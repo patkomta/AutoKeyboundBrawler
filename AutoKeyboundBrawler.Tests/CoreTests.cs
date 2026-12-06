@@ -1059,6 +1059,28 @@ public class CoreTests
     }
 
     [Fact]
+    public void TestPromptMistakes_ZeroAndFullChance()
+    {
+        var simulator = new KTGInputSimulator();
+        const string prompt = "Fire storm!";
+        Assert.Equal(prompt, simulator.ApplyMistakes(prompt, 0));
+        Assert.Equal("123!", simulator.ApplyMistakes("123!", 1000));
+        for (var run = 0; run < 100; run++)
+        {
+            var result = simulator.ApplyMistakes(prompt, 1000);
+            Assert.Equal(prompt.Length, result.Length);
+            var differences = 0;
+            for (var i = 0; i < prompt.Length; i++)
+            {
+                if (prompt[i] == result[i]) continue;
+                Assert.True(char.IsLetter(prompt[i]));
+                differences++;
+            }
+            Assert.Equal(1, differences);
+        }
+    }
+
+    [Fact]
     public void TestMainWindow_DimensionsAndConstraints()
     {
         var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;

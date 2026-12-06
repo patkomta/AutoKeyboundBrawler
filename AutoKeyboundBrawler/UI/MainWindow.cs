@@ -220,7 +220,7 @@ public class MainWindow : Window, IDisposable
             }
 
             var mistakeChance = _config.MistakeChanceTenths;
-            if (TacticalSlider.Draw("mistake_chance", Loc.Get("MakeMistakes"), ref mistakeChance, 0, 50, "%", 10))
+            if (TacticalSlider.Draw("mistake_chance", Loc.Get("MakeMistakes"), ref mistakeChance, 0, 1000, "%", 10))
             {
                 _config.MistakeChanceTenths = mistakeChance;
                 _config.Save();

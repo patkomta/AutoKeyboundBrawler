@@ -234,29 +234,30 @@ public unsafe class KTGInputSimulator
         return AddonKTGInput.DirectClearInput();
     }
 
-    private string ApplyMistakes(string text, int chanceTenths)
+    internal string ApplyMistakes(string text, int chanceTenths)
     {
-        chanceTenths = Math.Clamp(chanceTenths, 0, 50);
-        if (chanceTenths == 0) return text;
+        chanceTenths = Math.Clamp(chanceTenths, 0, 1000);
+        if (chanceTenths == 0 || _random.Next(1000) >= chanceTenths) return text;
 
         var chars = text.ToCharArray();
-        for (var i = 0; i < chars.Length; i++)
-        {
-            var c = chars[i];
-            if (!char.IsLetter(c) || _random.Next(1000) >= chanceTenths) continue;
+        var eligible = new System.Collections.Generic.List<int>();
+        for (var index = 0; index < chars.Length; index++)
+            if (char.IsLetter(chars[index])) eligible.Add(index);
+        if (eligible.Count == 0) return text;
 
-            string alphabet = c switch
-            {
-                >= '\u3041' and <= '\u3096' => "あいうえおかきくけこさしすせそたちつてとなにぬねの",
-                >= '\u30A1' and <= '\u30FA' => "アイウエオカキクケコサシスセソタチツテトナニヌネノ",
-                >= '\u3400' and <= '\u9FFF' => "山川水火木金土日月",
-                _ => char.IsUpper(c) ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "abcdefghijklmnopqrstuvwxyz"
-            };
-            char replacement;
-            do { replacement = alphabet[_random.Next(alphabet.Length)]; }
-            while (replacement == c);
-            chars[i] = replacement;
-        }
+        var i = eligible[_random.Next(eligible.Count)];
+        var c = chars[i];
+        string alphabet = c switch
+        {
+            >= '\u3041' and <= '\u3096' => "あいうえおかきくけこさしすせそたちつてとなにぬねの",
+            >= '\u30A1' and <= '\u30FA' => "アイウエオカキクケコサシスセソタチツテトナニヌネノ",
+            >= '\u3400' and <= '\u9FFF' => "山川水火木金土日月",
+            _ => char.IsUpper(c) ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "abcdefghijklmnopqrstuvwxyz"
+        };
+        char replacement;
+        do { replacement = alphabet[_random.Next(alphabet.Length)]; }
+        while (replacement == c);
+        chars[i] = replacement;
         return new string(chars);
     }
 
