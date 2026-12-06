@@ -10,7 +10,7 @@ internal static class TacticalSlider
     private const float HitHeight = 12f;
     private const float TrackHeight = 2.5f;
 
-    public static bool Draw(string id, string label, ref int value, int min, int max, string unit = "ms")
+    public static bool Draw(string id, string label, ref int value, int min, int max, string unit = "ms", int displayDivisor = 1)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var availWidth = ImGui.GetContentRegionAvail().X;
@@ -21,7 +21,7 @@ internal static class TacticalSlider
         var labelCol = FF7RTheme.TextSecondary;
         dl.AddText(origin, Paint.Col(labelCol), label);
 
-        var valueText = $"{value} {unit}";
+        var valueText = displayDivisor == 1 ? $"{value} {unit}" : $"{(double)value / displayDivisor:F1}{unit}";
         var valSize = ImGui.CalcTextSize(valueText);
         var valPos = new Vector2(origin.X + availWidth - valSize.X, origin.Y);
         dl.AddText(valPos, Paint.Col(FF7RTheme.MakoCyan), valueText);

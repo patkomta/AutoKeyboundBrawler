@@ -89,6 +89,8 @@ public unsafe class KTGInputSimulator
             textToType = textToType.Replace('\u301C', '\uFF5E');
         }
 
+        textToType = ApplyMistakes(textToType, config.MistakeChanceTenths);
+
         // If human typing simulation is disabled,
         // write the full word directly and submit immediately without delay.
         if (!config.SimulateHumanTyping)
@@ -230,6 +232,32 @@ public unsafe class KTGInputSimulator
             return false;
         }
         return AddonKTGInput.DirectClearInput();
+    }
+
+    private string ApplyMistakes(string text, int chanceTenths)
+    {
+        chanceTenths = Math.Clamp(chanceTenths, 0, 50);
+        if (chanceTenths == 0) return text;
+
+        var chars = text.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+        {
+            var c = chars[i];
+            if (!char.IsLetter(c) || _random.Next(1000) >= chanceTenths) continue;
+
+            string alphabet = c switch
+            {
+                >= '\u3041' and <= '\u3096' => "あいうえおかきくけこさしすせそたちつてとなにぬねの",
+                >= '\u30A1' and <= '\u30FA' => "アイウエオカキクケコサシスセソタチツテトナニヌネノ",
+                >= '\u3400' and <= '\u9FFF' => "山川水火木金土日月",
+                _ => char.IsUpper(c) ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "abcdefghijklmnopqrstuvwxyz"
+            };
+            char replacement;
+            do { replacement = alphabet[_random.Next(alphabet.Length)]; }
+            while (replacement == c);
+            chars[i] = replacement;
+        }
+        return new string(chars);
     }
 
     private int GetRandomCharDelay(Configuration config)

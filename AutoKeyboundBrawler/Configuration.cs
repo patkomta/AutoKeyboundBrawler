@@ -42,6 +42,7 @@ public class Configuration : IPluginConfiguration
     public int CharDelayMaxMs { get; set; } = 180;
     public int StartTypingDelayMs { get; set; } = 200;
     public int SubmissionDelayMs { get; set; } = 105;
+    public int MistakeChanceTenths { get; set; } = 0;
     public bool IgnorePunctuation { get; set; } = true;
 
     // Safety guards
@@ -63,6 +64,8 @@ public class Configuration : IPluginConfiguration
     public void Initialize(IDalamudPluginInterface pi)
     {
         _pluginInterface = pi;
+
+        MistakeChanceTenths = Math.Clamp(MistakeChanceTenths, 0, 50);
 
         // Combat mechanics and safety guards are always active
         StopOnPenaltyCast = true;

@@ -15,7 +15,7 @@ public class MainWindow : Window, IDisposable
     private const ImGuiWindowFlags BaseFlags =
         ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.NoCollapse;
 
-    private static readonly Vector2 DefaultSize = new(280, 330);
+    private static readonly Vector2 DefaultSize = new(280, 365);
     private static readonly WindowSizeConstraints CompactConstraints = new()
     {
         MinimumSize = new Vector2(240, HeaderBar.Height),
@@ -23,7 +23,7 @@ public class MainWindow : Window, IDisposable
     };
     private static readonly WindowSizeConstraints ExpandedConstraints = new()
     {
-        MinimumSize = new Vector2(260, 220),
+        MinimumSize = new Vector2(260, 365),
         MaximumSize = new Vector2(360, 480),
     };
 
@@ -216,6 +216,13 @@ public class MainWindow : Window, IDisposable
             if (TacticalSlider.Draw("start_delay", Loc.Get("StartDelay"), ref startDelay, 0, 1000))
             {
                 _config.StartTypingDelayMs = startDelay;
+                _config.Save();
+            }
+
+            var mistakeChance = _config.MistakeChanceTenths;
+            if (TacticalSlider.Draw("mistake_chance", Loc.Get("MakeMistakes"), ref mistakeChance, 0, 50, "%", 10))
+            {
+                _config.MistakeChanceTenths = mistakeChance;
                 _config.Save();
             }
 

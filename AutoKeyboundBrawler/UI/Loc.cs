@@ -41,6 +41,11 @@ public static class Loc
         var lang = CurrentLanguage;
         return (key, lang) switch
         {
+            ("MakeMistakes", ClientLanguage.Japanese) => "入力ミス率",
+            ("MakeMistakes", ClientLanguage.German) => "Tippfehler",
+            ("MakeMistakes", ClientLanguage.French) => "Erreurs de frappe",
+            ("MakeMistakes", _) => "Make Mistakes",
+
             // --- Toggles ---
             ("TypingSolver", ClientLanguage.Japanese) => "タイピング自動入力",
             ("TypingSolver", ClientLanguage.German) => "Tipp-Automatik",
